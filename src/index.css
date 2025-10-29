@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fundo-principal: #1E293B;
+  --color-fundo-secundario: #334155;
+  --color-campo: #475569;
+  --color-texto-principal: #F1F5F9;
+  --color-texto-secundario: #94A3B8;
+  --color-ciano-vibrante: #06B6D4;
+  --color-azul-suave: #22D3EE;
+  --color-vermelho-erro: #F43F5E;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--color-fundo-principal);
+}
+
+.screen-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.screen {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Breakpoints for larger screens */
+@media (min-width: 640px) {
+  .screen { max-width: 640px; }
+}
+@media (min-width: 768px) {
+  .screen { max-width: 768px; }
+}
+@media (min-width: 1024px) {
+  .screen { max-width: 1024px; }
+}
+
+.screen-scrollable {
+  justify-content: flex-start;
+  padding-bottom: 80px;
+}
+
+body.has-scroll { display: block; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.time-slot.selected {
+  background-color: var(--color-ciano-vibrante);
+  color: white;
+  border-color: var(--color-ciano-vibrante);
+}
+
+.tab-button.active {
+  border-bottom-color: var(--color-ciano-vibrante);
+  color: var(--color-ciano-vibrante);
+  font-weight: 600;
+}
+.tab-button {
+  border-bottom-width: 2px;
+  border-bottom-color: transparent;
+  color: var(--color-texto-secundario);
+}
+
+.video-placeholder {
+  background-color: #0F172A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+}
+
+.notification-unread::before, .message-unread > div > p:first-child::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-ciano-vibrante);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.message-unread > div > p:first-child { font-weight: 600; }
+
+
